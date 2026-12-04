@@ -28,7 +28,7 @@
 <button id="brake" hidden type="button">brake</button>
 <div id="fallback" hidden></div>
 <script>
-(async()=>{try{const t=await Promise.all([1,2,3].map(i=>fetch('./app'+i+'.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>x.replace(/\n$/,''))));
+(async()=>{try{const t=await Promise.all([1,2,3,4].map(i=>fetch('./app'+i+'.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>x.replace(/\n$/,''))));
 const u=URL.createObjectURL(new Blob([t.join('')],{type:'text/javascript'}));await import(u);}catch(e){document.getElementById('loader').firstElementChild.lastElementChild.textContent='could not load the scene, try reloading';}})();
 </script></body>
 </html>
